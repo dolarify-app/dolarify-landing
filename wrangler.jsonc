@@ -4,6 +4,7 @@
   "compatibility_date": "2026-09-01",
   "routes": [{ "pattern": "dolarify.app", "custom_domain": true }],
   "assets": {
-    "directory": "./dist/dolarify-landing/browser"
+    "directory": "./dist/dolarify-landing/browser",
+    "html_handling": "drop-trailing-slash"
   }
 }

@@ -1,0 +1,27 @@
+# Dolarify
+
+> Aplicación móvil gratuita (iOS y Android) para consultar tasas de cambio de referencia en Venezuela (Dólar BCV, Euro BCV y USDT Binance P2P), convertir divisas a Bolívares (VES), crear presupuestos multimoneda y preparar bloques de Pago Móvil desde WhatsApp.
+
+## Información general
+- Sitio oficial: https://dolarify.app/
+- Descarga oficial: https://dolarify.app/download
+- App Store (iOS): https://apps.apple.com/ve/app/dolarify-d%C3%B3lar-en-venezuela/id6763238329
+- Google Play (Android): https://play.google.com/store/apps/details?id=ve.lyonincode.dolarify
+- Creador / Organización: Lyon Incode (https://lyonincode.com)
+- Soporte: soporte@dolarify.app
+
+## Funcionalidades principales
+- **Calculadora multi-moneda:** Conversión instantánea entre Bolívares (VES), Dólar BCV (USD), Euro BCV (EUR) y Tether (USDT).
+- **Asistente de Pago Móvil:** Pegado inteligente de mensajes desordenados de WhatsApp o Telegram para extraer banco, código SUDEBAN, teléfono, cédula/RIF y monto en divisas, calculando el total en Bolívares y generando el bloque listo de 4 líneas.
+- **Presupuestos e historial:** Presupuestos multi-concepto en distintas monedas recalculados en vivo y comparación histórica de cotizaciones guardadas.
+- **Privacidad local y offline:** Sin registro, sin cuenta ni acceso a credenciales bancarias; almacenamiento local en el dispositivo y consulta offline de datos guardados.
+
+## Fuentes y aviso legal
+- Fuentes de referencia: Banco Central de Venezuela (https://www.bcv.org.ve) y Binance P2P (USDT).
+- Aviso: Dolarify es una herramienta informativa y referencial. No es una entidad financiera ni bancaria ni realiza intermediación cambiaria.
+
+## Rutas públicas
+- [Inicio](https://dolarify.app/): Información general de la app, simulador de Pago Móvil, funciones y preguntas frecuentes.
+- [Descargar](https://dolarify.app/download): Redirección automática o enlaces a App Store y Google Play.
+- [Política de privacidad](https://dolarify.app/privacy): Detalle de almacenamiento local, fuentes y privacidad.
+- [Términos de servicio](https://dolarify.app/terms): Condiciones de uso y limitación de responsabilidad.

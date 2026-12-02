@@ -8,9 +8,9 @@ export const routes: Routes = [
       import('./pages/home/home.component').then((m) => m.HomeComponent),
     data: {
       seo: {
-        title: 'Dolarify — Tasas en tiempo real, Dólar BCV y Calculadora Venezuela',
+        title: 'Dolarify — Calculadora Dólar BCV, USDT y Pago Móvil',
         description:
-          'Consulta las tasas en tiempo real de Venezuela: Dólar BCV, Euro y USDT. Usa nuestra calculadora de divisas para Bolívares y presupuestos al instante.',
+          'Consulta el Dólar BCV, Euro y USDT en Venezuela. Calcula Bolívares al instante y arma tu Pago Móvil desde WhatsApp gratis, sin registro.',
         path: '/',
       },
     },
@@ -21,8 +21,9 @@ export const routes: Routes = [
       import('./pages/download/download.component').then((m) => m.DownloadComponent),
     data: {
       seo: {
-        title: 'Descargar Dolarify — iOS y Android',
-        description: 'Descarga Dolarify en App Store o Google Play.',
+        title: 'Descargar Dolarify — App gratis para iOS y Android',
+        description:
+          'Descarga Dolarify gratis en App Store o Google Play. Tasas BCV, USDT y calculadora de Pago Móvil sin registro para Venezuela.',
         path: '/download',
       },
     },
@@ -34,7 +35,8 @@ export const routes: Routes = [
     data: {
       seo: {
         title: 'Política de Privacidad — Dolarify',
-        description: 'Cómo Dolarify maneja tus datos.',
+        description:
+          'Conoce cómo Dolarify protege tu privacidad: funcionamiento sin registro, almacenamiento local en tu dispositivo y fuentes de tasas.',
         path: '/privacy',
       },
     },
@@ -46,7 +48,8 @@ export const routes: Routes = [
     data: {
       seo: {
         title: 'Términos de Servicio — Dolarify',
-        description: 'Términos de uso de Dolarify.',
+        description:
+          'Términos de uso de Dolarify: herramienta informativa y referencial de tasas BCV y Binance P2P sin intermediación financiera.',
         path: '/terms',
       },
     },
