@@ -17,9 +17,9 @@ User note (verified in dolarify-bun `src/modules/api-keys/policy.ts`): the cron 
 
 ## Tasks
 
-- T1 — S1,S2 — inline — Worker BFF: `worker/index.ts`, `wrangler.jsonc` (main, kv, crons, vars), types, README deploy steps.
-- T2 — S3 — inline — `RatesService` + spec (RED → GREEN).
-- T3 — S4,S5 — inline — Calculator page + route (routes + server routes) + sitemap/llms + spec.
+- T1 — S1,S2 — inline — DONE — commit 345b7fb — dry-run verified (bindings RATES + RATES_API_URL, 1.59 KiB worker).
+- T2 — S3 — inline — DONE — RED observed (module missing) → GREEN (4/4 spec).
+- T3 — S4,S5 — inline — DONE — commit 9f73d71 — RED observed → GREEN (4/4 spec); suite 18/18; build 5 prerendered routes.
 
 ## Log
 
