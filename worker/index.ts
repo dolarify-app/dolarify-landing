@@ -9,8 +9,8 @@ const KV_KEY = 'latest';
 // Stale rates age out after 24h without a successful upstream refresh.
 const KV_TTL_SECONDS = 86400;
 const JSON_HEADERS = { 'content-type': 'application/json' };
-// Browsers cache 5 min, halving repeat-visitor Worker invocations.
-const RESPONSE_CACHE_CONTROL = 'public, max-age=300, s-maxage=300';
+// KV only refreshes every 15 min (cron), so clients need not re-ask sooner.
+const RESPONSE_CACHE_CONTROL = 'public, max-age=900, s-maxage=900';
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {

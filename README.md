@@ -147,7 +147,7 @@ Setup inicial (una sola vez):
 1. **API key en dolarify-bun**: crear la key del proyecto con **"allow originless"** habilitado — el Cron no envía header `Origin` y sin ese flag el backend responde 403.
 2. **Namespace KV**: `npx wrangler kv namespace create RATES` y pegar el `id` en `wrangler.jsonc` (ya configurado).
 3. **Secreto**: `npx wrangler secret put DOLARIFY_API_KEY` (pedirá pegar la `dl_live_...`; requiere un primer deploy hecho).
-4. **Verificar**: `curl https://dolarify.app/api/rates` debe devolver el JSON de tasas con `Cache-Control: public, max-age=300`.
+4. **Verificar**: `curl https://dolarify.app/api/rates` debe devolver el JSON de tasas con `Cache-Control: public, max-age=900`.
 
 Sin el secreto montado, `/api/rates` responde 503 y la calculadora muestra valores ilustrativos.
 
