@@ -14,6 +14,9 @@ const API_PAYLOAD = {
   dolar_bs: '130.45',
   euro_bs: '142.18',
   dolar_binance_bs: '138.92',
+  previous_dolar_bs: '129.90',
+  previous_euro_bs: null,
+  previous_dolar_binance_bs: '139.5',
   bcv_rate_date: '2026-12-01T00:00:00Z',
   p2p_collected_at: '2026-12-01T12:00:00Z',
   is_provisional: true,
@@ -39,6 +42,9 @@ describe('RatesService', () => {
     expect(live?.bcvDate).toBe('2026-12-01T00:00:00Z');
     expect(live?.p2pDate).toBe('2026-12-01T12:00:00Z');
     expect(live?.isProvisional).toBe(true);
+    expect(live?.usdPrevious).toBe(129.9);
+    expect(live?.eurPrevious).toBeNull();
+    expect(live?.usdtPrevious).toBe(139.5);
   });
 
   it('stays null when the endpoint is unavailable', async () => {

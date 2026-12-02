@@ -1,10 +1,14 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, PLATFORM_ID, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { StoreBadgesComponent } from '../../../../shared/components/store-badges/store-badges.component';
 import { MeshBackgroundComponent } from '../../../../shared/components/mesh-background/mesh-background.component';
 import { RevealOnScrollDirective } from '../../../../shared/directives/reveal-on-scroll.directive';
+import { liveRates } from '../../../../core/data/rates.data';
+import { RatesService } from '../../../../core/services/rates.service';
 
 const CURRENCIES = ['VES', 'USD', 'EUR', 'USDT'] as const;
+// The preview converts this base amount of USD into each currency.
+const PREVIEW_USD = 100;
 
 @Component({
   selector: 'app-hero',
@@ -80,7 +84,9 @@ const CURRENCIES = ['VES', 'USD', 'EUR', 'USDT'] as const;
                   <span class="text-lg">🇺🇸</span>
                   <div>
                     <p class="text-[10px] fg-muted uppercase tracking-wider">Dólar BCV</p>
-                    <p class="text-gold-light glow-text-gold font-display text-lg font-bold">130.45</p>
+                    <p class="text-gold-light glow-text-gold font-display text-lg font-bold">
+                      {{ formatValue(heroRates().usd) }}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -93,7 +99,9 @@ const CURRENCIES = ['VES', 'USD', 'EUR', 'USDT'] as const;
                   <span class="text-lg">💲</span>
                   <div>
                     <p class="text-[10px] fg-muted uppercase tracking-wider">USDT</p>
-                    <p class="text-gold-light glow-text-gold font-display text-lg font-bold">138.92</p>
+                    <p class="text-gold-light glow-text-gold font-display text-lg font-bold">
+                      {{ formatValue(heroRates().usdt) }}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -109,7 +117,11 @@ const CURRENCIES = ['VES', 'USD', 'EUR', 'USDT'] as const;
             role="region"
           >
             <p class="mb-6 text-center text-xs font-semibold fg-muted uppercase tracking-widest">
-              Vista previa de la interfaz (valores de ejemplo)
+              @if (heroRates().isLive) {
+                Vista previa de la interfaz · Tasas en vivo
+              } @else {
+                Vista previa de la interfaz (valores de ejemplo)
+              }
             </p>
             <div class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
               @for (cur of currencies; track cur; let i = $index) {
@@ -138,7 +150,11 @@ const CURRENCIES = ['VES', 'USD', 'EUR', 'USDT'] as const;
               }
             </div>
             <p class="mt-6 text-center text-xs fg-muted">
-              Ejemplo ilustrativo de la calculadora. Las tasas reales del BCV y Binance P2P se actualizan automáticamente en la app.
+              @if (heroRates().isLive) {
+                Tasas de referencia del día (BCV · Binance P2P), actualizadas cada 15 minutos. En la app se consultan en tiempo real.
+              } @else {
+                Ejemplo ilustrativo de la calculadora. Las tasas reales del BCV y Binance P2P se actualizan automáticamente en la app.
+              }
             </p>
           </div>
         </div>
@@ -149,11 +165,24 @@ const CURRENCIES = ['VES', 'USD', 'EUR', 'USDT'] as const;
 })
 export class HeroComponent implements OnInit, OnDestroy {
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly rates = inject(RatesService);
   private intervalId?: ReturnType<typeof setInterval>;
   protected readonly currencies = CURRENCIES;
   protected readonly currentIndex = signal(1);
 
+  protected readonly heroRates = computed(() => {
+    const live = this.rates.live();
+    if (live) return { usd: live.usdBcv, eur: live.eurBcv, usdt: live.usdtP2p, isLive: true };
+    return {
+      usd: liveRates.find((r) => r.code === 'USD')?.value ?? 130.45,
+      eur: liveRates.find((r) => r.code === 'EUR')?.value ?? 142.18,
+      usdt: liveRates.find((r) => r.code === 'USDT')?.value ?? 138.92,
+      isLive: false,
+    };
+  });
+
   ngOnInit(): void {
+    void this.rates.load();
     if (!isPlatformBrowser(this.platformId)) return;
     this.intervalId = setInterval(() => {
       this.currentIndex.update((i) => (i + 1) % CURRENCIES.length);
@@ -165,8 +194,14 @@ export class HeroComponent implements OnInit, OnDestroy {
   }
 
   protected getValueFor(index: number): number {
-    const rates = [13045, 100, 86, 71];
-    return rates[index] ?? 0;
+    const rates = this.heroRates();
+    const values = [
+      PREVIEW_USD * rates.usd,
+      PREVIEW_USD,
+      (PREVIEW_USD * rates.usd) / rates.eur,
+      (PREVIEW_USD * rates.usd) / rates.usdt,
+    ];
+    return values[index] ?? 0;
   }
 
   protected formatValue(value: number): string {

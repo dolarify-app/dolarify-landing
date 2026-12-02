@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, inject, PLATFORM_ID, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, PLATFORM_ID, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { NgxShineBorderComponent } from '@omnedia/ngx-shine-border';
 import { liveRates } from '../../../../core/data/rates.data';
+import { RatesService } from '../../../../core/services/rates.service';
 import { SectionHeadingComponent } from '../../../../shared/components/section-heading/section-heading.component';
 import { RevealOnScrollDirective } from '../../../../shared/directives/reveal-on-scroll.directive';
 import { AnalyticsService } from '../../../../core/services/analytics.service';
@@ -91,13 +92,15 @@ const PRESET_CONTACTS: ContactPreset[] = [
                     </span>
                     <div>
                       <span class="font-display text-sm font-bold fg">Dolarify · Pago Móvil</span>
-                      <p class="text-[11px] fg-muted">Simulador interactivo (tasa de ejemplo)</p>
+                      <p class="text-[11px] fg-muted">
+                        Simulador interactivo ({{ isLive() ? 'tasa en vivo' : 'tasa de ejemplo' }})
+                      </p>
                     </div>
                   </div>
 
                   <span class="inline-flex items-center gap-1.5 rounded-full border border-glass bg-glass px-2.5 py-1 text-[11px] font-medium text-gold-light">
                     <span class="h-1.5 w-1.5 rounded-full bg-success animate-pulse" aria-hidden="true"></span>
-                    1 USD = {{ usdRate.toFixed(2) }} Bs (ejemplo)
+                    1 USD = {{ usdRate().toFixed(2) }} Bs ({{ isLive() ? 'en vivo' : 'ejemplo' }})
                   </span>
                 </div>
 
@@ -361,13 +364,28 @@ const PRESET_CONTACTS: ContactPreset[] = [
     }
   `],
 })
-export class PagoMovilComponent {
+export class PagoMovilComponent implements OnInit {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly analytics = inject(AnalyticsService);
+  private readonly rates = inject(RatesService);
 
-  protected readonly usdRate = liveRates.find((r) => r.code === 'USD')?.value ?? 130.45;
-  protected readonly eurRate = liveRates.find((r) => r.code === 'EUR')?.value ?? 142.18;
-  protected readonly usdtRate = liveRates.find((r) => r.code === 'USDT')?.value ?? 138.92;
+  protected readonly usdRate = computed(() => {
+    const live = this.rates.live();
+    return live?.usdBcv ?? liveRates.find((r) => r.code === 'USD')?.value ?? 130.45;
+  });
+  protected readonly eurRate = computed(() => {
+    const live = this.rates.live();
+    return live?.eurBcv ?? liveRates.find((r) => r.code === 'EUR')?.value ?? 142.18;
+  });
+  protected readonly usdtRate = computed(() => {
+    const live = this.rates.live();
+    return live?.usdtP2p ?? liveRates.find((r) => r.code === 'USDT')?.value ?? 138.92;
+  });
+  protected readonly isLive = computed(() => this.rates.live() !== null);
+
+  ngOnInit(): void {
+    void this.rates.load();
+  }
 
   protected readonly currencies: Array<'USD' | 'EUR' | 'USDT' | 'Bs'> = ['USD', 'EUR', 'USDT', 'Bs'];
   protected readonly currency = signal<'USD' | 'EUR' | 'USDT' | 'Bs'>('USD');
@@ -388,9 +406,9 @@ export class PagoMovilComponent {
   protected readonly calculatedBs = computed(() => {
     const cur = this.currency();
     const amt = this.amount();
-    if (cur === 'USD') return amt * this.usdRate;
-    if (cur === 'EUR') return amt * this.eurRate;
-    if (cur === 'USDT') return amt * this.usdtRate;
+    if (cur === 'USD') return amt * this.usdRate();
+    if (cur === 'EUR') return amt * this.eurRate();
+    if (cur === 'USDT') return amt * this.usdtRate();
     return amt;
   });
 
