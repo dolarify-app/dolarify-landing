@@ -1,13 +1,11 @@
 import '@angular/compiler';
 import { describe, it, expect } from 'vitest';
-import { createEnvironmentInjector, PLATFORM_ID, runInInjectionContext } from '@angular/core';
+import { Injector, PLATFORM_ID, runInInjectionContext } from '@angular/core';
 import { NavbarComponent } from './navbar.component';
 
 describe('NavbarComponent', () => {
   it('should instantiate and initialize with menu closed and not scrolled', () => {
-    const injector = createEnvironmentInjector([
-      { provide: PLATFORM_ID, useValue: 'browser' },
-    ]);
+    const injector = Injector.create({ providers: [{ provide: PLATFORM_ID, useValue: 'browser' }] });
 
     runInInjectionContext(injector, () => {
       const component = new NavbarComponent();
@@ -18,9 +16,7 @@ describe('NavbarComponent', () => {
   });
 
   it('should toggle and close mobile menu', () => {
-    const injector = createEnvironmentInjector([
-      { provide: PLATFORM_ID, useValue: 'browser' },
-    ]);
+    const injector = Injector.create({ providers: [{ provide: PLATFORM_ID, useValue: 'browser' }] });
 
     runInInjectionContext(injector, () => {
       const component = new NavbarComponent();

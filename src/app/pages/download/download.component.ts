@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, PLATFORM_ID, inject } from 
 import { isPlatformBrowser } from '@angular/common';
 import { DeviceService } from '../../core/services/device.service';
 import { DownloadService } from '../../core/services/download.service';
+import { AnalyticsService } from '../../core/services/analytics.service';
 import { StoreBadgesComponent } from '../../shared/components/store-badges/store-badges.component';
 
 @Component({
@@ -29,7 +30,7 @@ import { StoreBadgesComponent } from '../../shared/components/store-badges/store
             Elige tu tienda para empezar a convertir.
           </p>
           <div class="mt-8">
-            <app-store-badges size="lg" align="center" />
+            <app-store-badges size="lg" align="center" placement="download_page" />
           </div>
         } @else {
           <p class="mt-4 text-base fg-secondary md:text-lg">
@@ -40,7 +41,7 @@ import { StoreBadgesComponent } from '../../shared/components/store-badges/store
             Redirigiendo a {{ device.device() === 'ios' ? 'App Store' : 'Google Play' }}
           </div>
           <div class="mt-8">
-            <app-store-badges size="md" align="center" />
+            <app-store-badges size="md" align="center" placement="download_page" />
           </div>
           <p class="mt-4 text-xs fg-muted">
             ¿No se abrió la tienda? <a [href]="store.getStoreUrl()" class="text-gold-light underline">Toca aquí</a>.
@@ -55,10 +56,15 @@ export class DownloadComponent implements OnInit {
   private readonly platformId = inject(PLATFORM_ID);
   protected readonly device = inject(DeviceService);
   protected readonly store = inject(DownloadService);
+  private readonly analytics = inject(AnalyticsService);
 
   ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
     if (this.device.device() === 'other') return;
+    this.analytics.logEvent('download_click', {
+      store: this.device.device() === 'ios' ? 'app_store' : 'google_play',
+      placement: 'auto_redirect',
+    });
     setTimeout(() => this.store.redirectToStore(), 300);
   }
 }

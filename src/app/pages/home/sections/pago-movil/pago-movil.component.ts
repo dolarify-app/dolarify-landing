@@ -4,6 +4,7 @@ import { NgxShineBorderComponent } from '@omnedia/ngx-shine-border';
 import { liveRates } from '../../../../core/data/rates.data';
 import { SectionHeadingComponent } from '../../../../shared/components/section-heading/section-heading.component';
 import { RevealOnScrollDirective } from '../../../../shared/directives/reveal-on-scroll.directive';
+import { AnalyticsService } from '../../../../core/services/analytics.service';
 
 interface ContactPreset {
   name: string;
@@ -361,6 +362,7 @@ const PRESET_CONTACTS: ContactPreset[] = [
 })
 export class PagoMovilComponent {
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly analytics = inject(AnalyticsService);
 
   protected readonly usdRate = liveRates.find((r) => r.code === 'USD')?.value ?? 130.45;
   protected readonly eurRate = liveRates.find((r) => r.code === 'EUR')?.value ?? 142.18;
@@ -415,6 +417,7 @@ export class PagoMovilComponent {
   }
 
   protected simulatePaste(): void {
+    this.analytics.logEvent('pago_movil_use', { action: 'paste' });
     this.bank.set('Banesco');
     this.bankCode.set('0134');
     this.phone.set('04129876543');
@@ -425,6 +428,7 @@ export class PagoMovilComponent {
   }
 
   protected cycleContact(): void {
+    this.analytics.logEvent('pago_movil_use', { action: 'contact' });
     const nextIdx = (this.currentContactIndex() + 1) % PRESET_CONTACTS.length;
     this.currentContactIndex.set(nextIdx);
     const contact = PRESET_CONTACTS[nextIdx];
@@ -442,6 +446,7 @@ export class PagoMovilComponent {
     if (!isPlatformBrowser(this.platformId)) return;
     try {
       await navigator.clipboard.writeText(this.casheaBlock());
+      this.analytics.logEvent('pago_movil_use', { action: 'copy' });
       this.copied.set(true);
       setTimeout(() => this.copied.set(false), 2000);
     } catch {

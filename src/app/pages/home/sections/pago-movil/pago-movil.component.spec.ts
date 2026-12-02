@@ -1,13 +1,12 @@
 import '@angular/compiler';
 import { describe, it, expect } from 'vitest';
-import { createEnvironmentInjector, PLATFORM_ID, runInInjectionContext } from '@angular/core';
+import { Injector, PLATFORM_ID, runInInjectionContext } from '@angular/core';
+import { AnalyticsService } from '../../../../core/services/analytics.service';
 import { PagoMovilComponent } from './pago-movil.component';
 
 describe('PagoMovilComponent', () => {
   it('should instantiate and compute correct amounts for USD', () => {
-    const injector = createEnvironmentInjector([
-      { provide: PLATFORM_ID, useValue: 'browser' },
-    ]);
+    const injector = Injector.create({ providers: [{ provide: PLATFORM_ID, useValue: 'browser' }, { provide: AnalyticsService, useValue: { logEvent: () => undefined } }] });
 
     runInInjectionContext(injector, () => {
       const component = new PagoMovilComponent();
@@ -26,9 +25,7 @@ describe('PagoMovilComponent', () => {
   });
 
   it('should calculate EUR, USDT and Bs correctly', () => {
-    const injector = createEnvironmentInjector([
-      { provide: PLATFORM_ID, useValue: 'browser' },
-    ]);
+    const injector = Injector.create({ providers: [{ provide: PLATFORM_ID, useValue: 'browser' }, { provide: AnalyticsService, useValue: { logEvent: () => undefined } }] });
 
     runInInjectionContext(injector, () => {
       const component = new PagoMovilComponent();
@@ -48,9 +45,7 @@ describe('PagoMovilComponent', () => {
   });
 
   it('should simulate paste and cycle directory contacts', () => {
-    const injector = createEnvironmentInjector([
-      { provide: PLATFORM_ID, useValue: 'browser' },
-    ]);
+    const injector = Injector.create({ providers: [{ provide: PLATFORM_ID, useValue: 'browser' }, { provide: AnalyticsService, useValue: { logEvent: () => undefined } }] });
 
     runInInjectionContext(injector, () => {
       const component = new PagoMovilComponent();

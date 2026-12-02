@@ -115,6 +115,18 @@ Tokens en `src/styles.css`:
 - **SSR + Prerender**: 4 rutas estáticas pre-generadas en build.
 - **Sin Tailwind runtime**: solo CSS final con utilities tree-shaken.
 
+## Analytics
+
+Google Analytics 4 vía Firebase (`G-N9XFLN4EV9`). El SDK se carga solo en el navegador (`isPlatformBrowser`), así que el SSR nunca toca `window` ni IndexedDB. Configuración y API en `src/app/core/services/analytics.service.ts`.
+
+| Evento | Cuándo | Parámetros |
+| --- | --- | --- |
+| `page_view` | Navegación SPA (`NavigationEnd`); el primer load lo reporta Firebase al inicializar | `page_location`, `page_title` |
+| `download_click` | Clic en badge App Store / Google Play, o redirect automático en `/download` | `store` (`app_store`, `google_play`), `placement` (`hero`, `cta_final`, `download_page`, `auto_redirect`) |
+| `pago_movil_use` | Interacción con el simulador de Pago Móvil | `action` (`paste`, `contact`, `copy`) |
+
+Para trackear un evento nuevo: `this.analytics.logEvent('nombre_del_evento', { param: 'valor' })`.
+
 ## Deploy a Vercel
 
 El proyecto está listo para Vercel con SSR. Configuración recomendada:

@@ -33,7 +33,7 @@ const CURRENCIES = ['VES', 'USD', 'EUR', 'USDT'] as const;
             </p>
 
             <div class="mt-8">
-              <app-store-badges size="md" />
+              <app-store-badges size="md" placement="hero" />
             </div>
 
             <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm fg-muted">

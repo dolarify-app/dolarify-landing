@@ -24,7 +24,7 @@ import { RevealOnScrollDirective } from '../../../../shared/directives/reveal-on
           </div>
 
           <div appRevealOnScroll [delay]="100" class="mt-10 flex justify-center">
-            <app-store-badges size="lg" align="center" />
+            <app-store-badges size="lg" align="center" placement="cta_final" />
           </div>
         </div>
       </section>
