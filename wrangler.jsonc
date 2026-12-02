@@ -2,9 +2,13 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dolarify-landing",
   "compatibility_date": "2026-09-01",
+  "main": "worker/index.ts",
   "routes": [{ "pattern": "dolarify.app", "custom_domain": true }],
   "assets": {
     "directory": "./dist/dolarify-landing/browser",
     "html_handling": "drop-trailing-slash"
-  }
+  },
+  "kv_namespaces": [{ "binding": "RATES", "id": "3b2ae0c43fc745628f4ec52199ceea32" }],
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": { "RATES_API_URL": "https://api.dolarify.app/api/v1/rates" }
 }

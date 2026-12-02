@@ -13,7 +13,7 @@ Sitio web público de [Dolarify](https://apps.apple.com/ve/app/dolarify/id676323
 - **Tailwind CSS 4.1** con `@theme` y variables CSS que reflejan el design system mobile.
 - **TypeScript estricto** (strict, noImplicitOverride, noPropertyAccessFromIndexSignature).
 - **Vitest** para tests.
-- **Vercel** para deploy.
+- **Cloudflare Workers** (wrangler) para deploy: static assets + Worker `/api/rates` con KV y cron.
 
 ## Características
 
@@ -47,6 +47,7 @@ src/
 │   ├── app.config.ts          # Providers: router, hydration, SEO initializer
 │   ├── app.routes.ts          # Lazy routes
 │   └── app.routes.server.ts   # RenderMode.Prerender
+├── worker/                     # Cloudflare Worker: /api/rates (KV cache + cron refresh)
 ├── public/
 │   ├── brand/                 # Logo + app icon
 │   ├── screenshots/           # iOS + Android WebP
@@ -80,6 +81,7 @@ npm run serve:ssr:dolarify-landing
 | Ruta | Descripción |
 |------|-------------|
 | `/` | Home con 8 secciones (hero, rates, features, how, showcase iOS, android, FAQ, CTA) |
+| `/calculadora-pago-movil` | Simulador de Pago Móvil con tasas en vivo desde `/api/rates` |
 | `/download` | Detección de dispositivo y redirect a App Store / Play Store |
 | `/privacy` | Política de privacidad |
 | `/terms` | Términos de servicio |
@@ -122,35 +124,38 @@ Google Analytics 4 vía Firebase (`G-N9XFLN4EV9`). El SDK se carga solo en el na
 | Evento | Cuándo | Parámetros |
 | --- | --- | --- |
 | `page_view` | Navegación SPA (`NavigationEnd`); el primer load lo reporta Firebase al inicializar | `page_location`, `page_title` |
-| `download_click` | Clic en badge App Store / Google Play, o redirect automático en `/download` | `store` (`app_store`, `google_play`), `placement` (`hero`, `cta_final`, `download_page`, `auto_redirect`) |
+| `download_click` | Clic en badge App Store / Google Play, o redirect automático en `/download` | `store` (`app_store`, `google_play`), `placement` (`hero`, `cta_final`, `download_page`, `calculator_page`, `auto_redirect`) |
 | `pago_movil_use` | Interacción con el simulador de Pago Móvil | `action` (`paste`, `contact`, `copy`) |
 
 Para trackear un evento nuevo: `this.analytics.logEvent('nombre_del_evento', { param: 'valor' })`.
 
-## Deploy a Vercel
+## Deploy a Cloudflare (wrangler)
 
-El proyecto está listo para Vercel con SSR. Configuración recomendada:
+El sitio se sirve con **Workers Static Assets** (gratis, sin invocaciones para los archivos estáticos) más un Worker solo para `GET /api/rates`.
 
-1. **Conectar repo** en [vercel.com/new](https://vercel.com/new).
-2. **Build command**: `npm run build`
-3. **Output directory**: `dist/dolarify-landing` (Vercel detecta el SSR automáticamente con Angular 21).
-4. **Dominio**: agregar `dolarify.app` en Vercel → Domains → apuntar DNS al proyecto.
-
-Si Vercel no detecta el preset de Angular automáticamente, crear `vercel.json`:
-
-```json
-{
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist/dolarify-landing",
-  "framework": null
-}
+```bash
+# Build + deploy
+npm run deploy
 ```
+
+### API de tasas (`/api/rates`)
+
+El Worker (`worker/index.ts`) expone `GET /api/rates` en el mismo dominio, sirviendo el JSON cacheado en **Workers KV** (binding `RATES`). Un **Cron Trigger** cada 15 min (`triggers.crons`) llama a `https://api.dolarify.app/api/v1/rates` con el header `x-api-key` usando el secreto `DOLARIFY_API_KEY` y guarda la respuesta en KV. La API key nunca entra al repo ni al bundle de Angular: el navegador solo consume mismo origen (`dolarify.app/api/rates`).
+
+Setup inicial (una sola vez):
+
+1. **API key en dolarify-bun**: crear la key del proyecto con **"allow originless"** habilitado — el Cron no envía header `Origin` y sin ese flag el backend responde 403.
+2. **Namespace KV**: `npx wrangler kv namespace create RATES` y pegar el `id` en `wrangler.jsonc` (ya configurado).
+3. **Secreto**: `npx wrangler secret put DOLARIFY_API_KEY` (pedirá pegar la `dl_live_...`; requiere un primer deploy hecho).
+4. **Verificar**: `curl https://dolarify.app/api/rates` debe devolver el JSON de tasas con `Cache-Control: public, max-age=300`.
+
+Sin el secreto montado, `/api/rates` responde 503 y la calculadora muestra valores ilustrativos.
 
 ## SEO
 
 - **Open Graph**: tags `og:title`, `og:description`, `og:image`, `og:url`, `og:locale` aplicados por ruta.
 - **Twitter cards**: `summary_large_image` con image 1200x630.
-- **Sitemap**: `public/sitemap.xml` con 4 rutas.
+- **Sitemap**: `public/sitemap.xml` con 5 rutas.
 - **Robots**: `public/robots.txt` permite todo + apunta al sitemap.
 - **Canonical**: `https://dolarify.app/` en `index.html`.
 - **Deep links**: `apple-itunes-app` y `google-play-app` para smart banner en iOS/Android.
