@@ -39,6 +39,7 @@ const STEPS: Step[] = [
       <div class="mx-auto max-w-7xl px-6">
         <div appRevealOnScroll>
           <app-section-heading
+            headingId="how-heading"
             eyebrow="Cómo funciona"
             title="Empieza en 3 pasos"
             subtitle="Sin registros raros. Sin tarjetas. Solo tasas y conversión inmediata."

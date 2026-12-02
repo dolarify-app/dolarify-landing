@@ -25,7 +25,7 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
         >
           <img
             src="brand/logo-sin-fondo.png"
-            width="32"
+            width="109"
             height="32"
             alt=""
             class="h-7 w-auto sm:h-8"
@@ -35,12 +35,12 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
         </a>
 
         <div class="hidden items-center gap-6 md:flex">
-          <a href="#rates" class="text-sm fg-secondary transition-colors hover:fg">Tasas</a>
-          <a href="#pago-movil" class="text-sm fg-secondary transition-colors hover:fg font-medium text-gold-light">Pago Móvil</a>
-          <a href="#features" class="text-sm fg-secondary transition-colors hover:fg">Funciones</a>
-          <a href="#how" class="text-sm fg-secondary transition-colors hover:fg">Cómo funciona</a>
-          <a href="#showcase" class="text-sm fg-secondary transition-colors hover:fg">Capturas</a>
-          <a href="#faq" class="text-sm fg-secondary transition-colors hover:fg">FAQ</a>
+          <a routerLink="/" fragment="rates" class="text-sm fg-secondary transition-colors hover:fg">Tasas</a>
+          <a routerLink="/" fragment="pago-movil" class="text-sm fg-secondary transition-colors hover:fg font-medium text-gold-light">Pago Móvil</a>
+          <a routerLink="/" fragment="features" class="text-sm fg-secondary transition-colors hover:fg">Funciones</a>
+          <a routerLink="/" fragment="how" class="text-sm fg-secondary transition-colors hover:fg">Cómo funciona</a>
+          <a routerLink="/" fragment="showcase" class="text-sm fg-secondary transition-colors hover:fg">Capturas</a>
+          <a routerLink="/" fragment="faq" class="text-sm fg-secondary transition-colors hover:fg">FAQ</a>
         </div>
 
         <div class="flex items-center gap-2">
@@ -83,14 +83,16 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
           aria-label="Menú móvil"
         >
           <a
-            href="#rates"
+            routerLink="/"
+            fragment="rates"
             (click)="closeMobileMenu()"
             class="rounded-xl px-3.5 py-2.5 text-sm font-medium fg-secondary hover:fg hover:bg-glass transition-colors"
           >
-            Tasas en vivo
+            Tasas en la app
           </a>
           <a
-            href="#pago-movil"
+            routerLink="/"
+            fragment="pago-movil"
             (click)="closeMobileMenu()"
             class="rounded-xl px-3.5 py-2.5 text-sm font-medium text-gold-light hover:bg-glass transition-colors flex items-center justify-between"
           >
@@ -98,28 +100,32 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
             <span class="rounded-full bg-gold/20 px-2 py-0.5 text-[10px] font-bold text-gold-light tracking-wide">NUEVO</span>
           </a>
           <a
-            href="#features"
+            routerLink="/"
+            fragment="features"
             (click)="closeMobileMenu()"
             class="rounded-xl px-3.5 py-2.5 text-sm font-medium fg-secondary hover:fg hover:bg-glass transition-colors"
           >
             Funciones
           </a>
           <a
-            href="#how"
+            routerLink="/"
+            fragment="how"
             (click)="closeMobileMenu()"
             class="rounded-xl px-3.5 py-2.5 text-sm font-medium fg-secondary hover:fg hover:bg-glass transition-colors"
           >
             Cómo funciona
           </a>
           <a
-            href="#showcase"
+            routerLink="/"
+            fragment="showcase"
             (click)="closeMobileMenu()"
             class="rounded-xl px-3.5 py-2.5 text-sm font-medium fg-secondary hover:fg hover:bg-glass transition-colors"
           >
             Capturas
           </a>
           <a
-            href="#faq"
+            routerLink="/"
+            fragment="faq"
             (click)="closeMobileMenu()"
             class="rounded-xl px-3.5 py-2.5 text-sm font-medium fg-secondary hover:fg hover:bg-glass transition-colors"
           >

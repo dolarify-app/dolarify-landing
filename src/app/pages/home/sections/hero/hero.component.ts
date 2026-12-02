@@ -63,7 +63,7 @@ const CURRENCIES = ['VES', 'USD', 'EUR', 'USDT'] as const;
               <img
                 src="screenshots/ios/calculadora.webp"
                 width="600"
-                height="1066"
+                height="1067"
                 alt="Captura de pantalla de la calculadora multi-moneda de Dolarify"
                 class="relative h-auto w-[240px] drop-shadow-2xl md:w-[300px] lg:w-[340px]"
                 style="filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));"
@@ -105,11 +105,11 @@ const CURRENCIES = ['VES', 'USD', 'EUR', 'USDT'] as const;
           <div
             appRevealOnScroll
             class="glass rounded-3xl p-8 md:p-10"
-            aria-label="Calculadora decorativa de muestra"
-            role="img"
+            aria-label="Vista previa referencial de calculadora multi-moneda"
+            role="region"
           >
             <p class="mb-6 text-center text-xs font-semibold fg-muted uppercase tracking-widest">
-              Vista previa en vivo
+              Vista previa de la interfaz (valores de ejemplo)
             </p>
             <div class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
               @for (cur of currencies; track cur; let i = $index) {
@@ -138,7 +138,7 @@ const CURRENCIES = ['VES', 'USD', 'EUR', 'USDT'] as const;
               }
             </div>
             <p class="mt-6 text-center text-xs fg-muted">
-              Vista previa en vivo. Valores de referencia actualizados automáticamente en la app.
+              Ejemplo ilustrativo de la calculadora. Las tasas reales del BCV y Binance P2P se actualizan automáticamente en la app.
             </p>
           </div>
         </div>

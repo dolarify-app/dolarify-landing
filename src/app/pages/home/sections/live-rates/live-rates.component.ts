@@ -13,9 +13,10 @@ import { RevealOnScrollDirective } from '../../../../shared/directives/reveal-on
       <div class="mx-auto max-w-7xl px-6">
         <div appRevealOnScroll>
           <app-section-heading
-            eyebrow="Tasas en vivo"
-            title="Datos en tiempo real"
-            subtitle="Información extraída del Banco Central de Venezuela y Binance P2P. Refrescadas al instante en la app."
+            headingId="rates-heading"
+            eyebrow="Vista ilustrativa"
+            title="Monitorea el BCV y USDT al instante en la app"
+            subtitle="Ejemplo visual de las tarjetas de tasas en Dolarify. Dentro de la aplicación móvil se actualizan en tiempo real desde el Banco Central de Venezuela y Binance P2P."
           />
         </div>
 
@@ -74,7 +75,7 @@ import { RevealOnScrollDirective } from '../../../../shared/directives/reveal-on
         </div>
 
         <p class="mt-8 text-center text-xs fg-muted">
-          Tasas de referencia. Los valores en tiempo real se consultan automáticamente en la app.
+          Valores ilustrativos de demostración. Para consultar la tasa del día en tiempo real, descarga la app en iOS o Android.
         </p>
       </div>
     </section>

@@ -24,6 +24,7 @@ import { RevealOnScrollDirective } from '../../../../shared/directives/reveal-on
       <div class="mx-auto max-w-7xl px-6">
         <div appRevealOnScroll>
           <app-section-heading
+            headingId="showcase-heading"
             eyebrow="Recorrido visual"
             title="Así se ve Dolarify"
             subtitle="Una experiencia nativa, fluida y cuidada al detalle tanto en Android como en iOS."
@@ -88,7 +89,11 @@ import { RevealOnScrollDirective } from '../../../../shared/directives/reveal-on
           >
             @for (slide of androidSlides; track slide.image) {
               <figure class="flex w-full max-w-[260px] flex-col items-center justify-center text-center transition-transform hover:scale-[1.03]">
-                <app-android-mockup [src]="slide.image" class="flex w-full justify-center" />
+                <app-android-mockup
+                  [src]="slide.image"
+                  [alt]="slide.title + ' — captura de pantalla Android'"
+                  class="flex w-full justify-center"
+                />
                 <figcaption class="mt-3 text-center text-sm font-medium fg-secondary">
                   {{ slide.title }}
                 </figcaption>

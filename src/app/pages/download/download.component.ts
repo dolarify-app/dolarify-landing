@@ -13,9 +13,9 @@ import { StoreBadgesComponent } from '../../shared/components/store-badges/store
     <section class="section" aria-labelledby="download-heading">
       <div class="mx-auto flex max-w-2xl flex-col items-center px-6 text-center">
         <img
-          src="brand/app-icon.png"
-          width="120"
-          height="120"
+          src="brand/app-icon.webp"
+          width="240"
+          height="240"
           alt="Icono de Dolarify"
           class="mb-6 h-24 w-24 rounded-2xl shadow-2xl md:h-30 md:w-30"
           style="box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);"

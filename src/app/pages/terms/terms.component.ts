@@ -27,7 +27,7 @@ import { lastUpdated } from '../../core/data/legal.data';
             <h2 class="mb-3 font-display text-xl font-semibold fg md:text-2xl">2. Descripción del servicio</h2>
             <p>
               Dolarify es una calculadora de divisas que muestra tasas de cambio referenciales del BCV y Binance P2P.
-              <strong class="fg">No es una casa de cambio, no realiza operaciones financieras ni仲介 con dinero real.</strong>
+              <strong class="fg">No es una casa de cambio, no realiza operaciones financieras ni intermediación con dinero real.</strong>
             </p>
           </section>
 

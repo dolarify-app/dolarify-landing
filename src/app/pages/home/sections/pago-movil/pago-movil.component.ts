@@ -61,6 +61,7 @@ const PRESET_CONTACTS: ContactPreset[] = [
       <div class="mx-auto max-w-7xl px-6">
         <div appRevealOnScroll>
           <app-section-heading
+            headingId="pago-movil-heading"
             eyebrow="Nuevo en Dolarify"
             title="Prepara tus Pagos Móviles en segundos"
             subtitle="Pega datos informales de WhatsApp, convierte montos en divisas a Bolívares con tasa en vivo y genera el bloque listo para pagar en tu banco."
@@ -90,13 +91,13 @@ const PRESET_CONTACTS: ContactPreset[] = [
                     </span>
                     <div>
                       <span class="font-display text-sm font-bold fg">Dolarify · Pago Móvil</span>
-                      <p class="text-[11px] fg-muted">Simulador interactivo</p>
+                      <p class="text-[11px] fg-muted">Simulador interactivo (tasa de ejemplo)</p>
                     </div>
                   </div>
 
                   <span class="inline-flex items-center gap-1.5 rounded-full border border-glass bg-glass px-2.5 py-1 text-[11px] font-medium text-gold-light">
                     <span class="h-1.5 w-1.5 rounded-full bg-success animate-pulse" aria-hidden="true"></span>
-                    1 USD = {{ usdRate.toFixed(2) }} Bs (BCV)
+                    1 USD = {{ usdRate.toFixed(2) }} Bs (ejemplo)
                   </span>
                 </div>
 

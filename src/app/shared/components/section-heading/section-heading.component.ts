@@ -10,7 +10,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
           {{ eyebrow() }}
         </span>
       }
-      <h2 class="font-display text-4xl font-bold tracking-tight fg md:text-5xl lg:text-6xl">
+      <h2 [attr.id]="headingId()" class="font-display text-4xl font-bold tracking-tight fg md:text-5xl lg:text-6xl">
         {{ title() }}
       </h2>
       @if (subtitle()) {
@@ -31,4 +31,5 @@ export class SectionHeadingComponent {
   readonly title = input.required<string>();
   readonly subtitle = input<string>('');
   readonly centered = input<boolean>(false);
+  readonly headingId = input<string | null>(null);
 }

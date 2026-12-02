@@ -13,7 +13,7 @@ import { supportEmail } from '../../../core/data/legal.data';
           <a routerLink="/" class="inline-flex items-center gap-2" aria-label="Dolarify">
             <img
               src="brand/logo-sin-fondo.png"
-              width="32"
+              width="109"
               height="32"
               alt=""
               class="h-8 w-auto"
@@ -32,10 +32,10 @@ import { supportEmail } from '../../../core/data/legal.data';
               <a routerLink="/download" class="transition-colors hover:fg">Descargar</a>
             </li>
             <li>
-              <a href="#features" class="transition-colors hover:fg">Funciones</a>
+              <a routerLink="/" fragment="features" class="transition-colors hover:fg">Funciones</a>
             </li>
             <li>
-              <a href="#faq" class="transition-colors hover:fg">Preguntas frecuentes</a>
+              <a routerLink="/" fragment="faq" class="transition-colors hover:fg">Preguntas frecuentes</a>
             </li>
           </ul>
         </div>
@@ -84,7 +84,7 @@ import { supportEmail } from '../../../core/data/legal.data';
         <p>
           © {{ year }} Dolarify. Creado por
           <a
-            href="https://dolarify.app"
+            href="https://lyonincode.com"
             target="_blank"
             rel="noopener"
             class="font-medium text-gold-light transition-colors hover:underline"

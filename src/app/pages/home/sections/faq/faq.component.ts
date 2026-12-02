@@ -12,6 +12,7 @@ import { RevealOnScrollDirective } from '../../../../shared/directives/reveal-on
       <div class="mx-auto max-w-3xl px-6">
         <div appRevealOnScroll>
           <app-section-heading
+            headingId="faq-heading"
             eyebrow="Preguntas frecuentes"
             title="¿Tienes dudas?"
             subtitle="Las respuestas a las preguntas más comunes sobre Dolarify."

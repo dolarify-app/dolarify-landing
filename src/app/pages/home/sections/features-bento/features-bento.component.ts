@@ -14,6 +14,7 @@ import { RevealOnScrollDirective } from '../../../../shared/directives/reveal-on
       <div class="mx-auto max-w-7xl px-6">
         <div appRevealOnScroll>
           <app-section-heading
+            headingId="features-heading"
             eyebrow="Funciones"
             title="Todo lo que necesitas para convertir"
             subtitle="Una calculadora completa con tasas en vivo, presupuestos, marcadores y un historial que te ayuda a tomar mejores decisiones."
