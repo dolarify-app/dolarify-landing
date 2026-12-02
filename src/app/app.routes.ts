@@ -54,5 +54,18 @@ export const routes: Routes = [
       },
     },
   },
+  {
+    path: 'calculadora-pago-movil',
+    loadComponent: () =>
+      import('./pages/calculator/calculator.component').then((m) => m.CalculatorComponent),
+    data: {
+      seo: {
+        title: 'Simulador de Pago Móvil Venezuela | Dolarify',
+        description:
+          'Calculadora de pago móvil gratis: convierte USD, EUR y USDT a Bolívares con la tasa BCV y Binance P2P del día, sin registro. Calcula tu pago en segundos.',
+        path: '/calculadora-pago-movil',
+      },
+    },
+  },
   { path: '**', redirectTo: '' },
 ];

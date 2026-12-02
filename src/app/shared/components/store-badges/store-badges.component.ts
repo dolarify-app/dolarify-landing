@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core
 import { DownloadService } from '../../../core/services/download.service';
 import { AnalyticsService } from '../../../core/services/analytics.service';
 
-export type StoreBadgePlacement = 'hero' | 'cta_final' | 'download_page';
+export type StoreBadgePlacement = 'hero' | 'cta_final' | 'download_page' | 'calculator_page';
 
 @Component({
   selector: 'app-store-badges',

@@ -22,6 +22,7 @@
 
 ## Rutas públicas
 - [Inicio](https://dolarify.app/): Información general de la app, simulador de Pago Móvil, funciones y preguntas frecuentes.
+- [Calculadora Pago Móvil](https://dolarify.app/calculadora-pago-movil): Simulador web gratuito de divisas a Bolívares con tasas de referencia BCV y Binance P2P del día.
 - [Descargar](https://dolarify.app/download): Redirección automática o enlaces a App Store y Google Play.
 - [Política de privacidad](https://dolarify.app/privacy): Detalle de almacenamiento local, fuentes y privacidad.
 - [Términos de servicio](https://dolarify.app/terms): Condiciones de uso y limitación de responsabilidad.

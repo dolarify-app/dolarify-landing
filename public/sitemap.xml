@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://dolarify.app/calculadora-pago-movil</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://dolarify.app/download</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
