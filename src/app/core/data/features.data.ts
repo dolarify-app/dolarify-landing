@@ -26,6 +26,22 @@ export const features: Feature[] = [
     size: 'm',
   },
   {
+    id: 'perfiles-pago',
+    title: 'Perfiles de Pago Móvil',
+    description: 'Guarda tus datos y los de tus comercios una vez; comparte el monto listo para pagar.',
+    icon: 'credit-card',
+    accent: 'gold',
+    size: 'm',
+  },
+  {
+    id: 'widgets',
+    title: 'Widgets de tasas',
+    description: 'BCV, EUR, USDT y brecha en tu pantalla de inicio o de bloqueo, siempre al día.',
+    icon: 'smartphone',
+    accent: 'purple',
+    size: 'm',
+  },
+  {
     id: 'calculadora',
     title: 'Calculadora multi-moneda',
     description: 'Convierte entre Bolívares, Dólar BCV, Euro y USDT en un solo toque.',
@@ -41,7 +57,7 @@ export const features: Feature[] = [
     icon: 'trending-up',
     accent: 'gold',
     size: 'm',
-    screenshot: 'screenshots/ios/indicadores-lista.webp',
+    screenshot: 'screenshots/ios/tasas-brecha.webp',
   },
   {
     id: 'multi-moneda',
@@ -75,7 +91,7 @@ export const features: Feature[] = [
     icon: 'history',
     accent: 'purple',
     size: 'm',
-    screenshot: 'screenshots/ios/cotizacion-guardada.webp',
+    screenshot: 'screenshots/ios/tendencia.webp',
   },
   {
     id: 'busqueda',
@@ -92,7 +108,6 @@ export const features: Feature[] = [
     icon: 'layout-grid',
     accent: 'gold',
     size: 's',
-    screenshot: 'screenshots/ios/indicadores-cuadros.webp',
   },
   {
     id: 'presets',
