@@ -3,11 +3,12 @@ import { NgTemplateOutlet } from '@angular/common';
 import { NgxShineBorderComponent } from '@omnedia/ngx-shine-border';
 import { features } from '../../../../core/data/features.data';
 import { SectionHeadingComponent } from '../../../../shared/components/section-heading/section-heading.component';
+import { GlowingEffectDirective } from '../../../../shared/directives/glowing-effect.directive';
 import { RevealOnScrollDirective } from '../../../../shared/directives/reveal-on-scroll.directive';
 
 @Component({
   selector: 'app-features-bento',
-  imports: [NgTemplateOutlet, NgxShineBorderComponent, SectionHeadingComponent, RevealOnScrollDirective],
+  imports: [NgTemplateOutlet, NgxShineBorderComponent, SectionHeadingComponent, GlowingEffectDirective, RevealOnScrollDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="section" id="features" aria-labelledby="features-heading">
@@ -140,6 +141,12 @@ import { RevealOnScrollDirective } from '../../../../shared/directives/reveal-on
                     <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
                   </svg>
                 }
+                @case ('smartphone') {
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="20" x="5" y="2" rx="2" />
+                    <path d="M12 18h.01" />
+                  </svg>
+                }
               }
             </div>
           </div>
@@ -189,7 +196,8 @@ import { RevealOnScrollDirective } from '../../../../shared/directives/reveal-on
               </om-shine-border>
             } @else {
               <article
-                class="glass group flex h-full flex-col gap-3 overflow-hidden rounded-2xl p-6 transition-all hover:border-glass-active"
+                appGlowingEffect
+                class="glass group flex h-full flex-col gap-3 rounded-2xl p-6 transition-all hover:border-glass-active"
                 (mouseenter)="hoveredId.set(feature.id)"
                 (mouseleave)="hoveredId.set(null)"
               >

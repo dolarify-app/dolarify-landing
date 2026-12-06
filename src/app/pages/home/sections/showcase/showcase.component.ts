@@ -12,12 +12,18 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { iosShowcase, androidShowcase } from '../../../../core/data/showcase.data';
 import { AndroidMockupComponent } from '../../../../shared/components/android-mockup/android-mockup.component';
+import { IphoneMockupComponent } from '../../../../shared/components/iphone-mockup/iphone-mockup.component';
 import { SectionHeadingComponent } from '../../../../shared/components/section-heading/section-heading.component';
 import { RevealOnScrollDirective } from '../../../../shared/directives/reveal-on-scroll.directive';
 
 @Component({
   selector: 'app-showcase',
-  imports: [AndroidMockupComponent, SectionHeadingComponent, RevealOnScrollDirective],
+  imports: [
+    AndroidMockupComponent,
+    IphoneMockupComponent,
+    SectionHeadingComponent,
+    RevealOnScrollDirective,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="section overflow-hidden" id="showcase" aria-labelledby="showcase-heading">
@@ -138,21 +144,15 @@ import { RevealOnScrollDirective } from '../../../../shared/directives/reveal-on
           >
             @for (slide of iosSlides; track slide.image; let i = $index) {
               <article
-                class="w-[240px] shrink-0 md:w-[280px]"
+                class="w-[220px] shrink-0 md:w-[260px]"
                 [attr.aria-roledescription]="'slide'"
                 [attr.aria-label]="(i + 1) + ' de ' + iosSlides.length + ': ' + slide.title"
               >
-                <div class="glass overflow-hidden rounded-2xl p-3">
-                  <img
-                    [src]="slide.image"
-                    [alt]="slide.title + ' — captura de pantalla'"
-                    width="600"
-                    height="1066"
-                    class="h-auto w-full rounded-xl"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+                <app-iphone-mockup
+                  [src]="slide.image"
+                  [alt]="slide.title + ' — captura de pantalla iOS'"
+                  [frameId]="'showcase-ios-' + i"
+                />
                 <div class="mt-3 px-1">
                   <h3 class="font-display text-base font-semibold fg">
                     {{ slide.title }}

@@ -65,7 +65,7 @@ const PRESET_CONTACTS: ContactPreset[] = [
             headingId="pago-movil-heading"
             eyebrow="Nuevo en Dolarify"
             title="Prepara tus Pagos Móviles en segundos"
-            subtitle="Pega datos informales de WhatsApp, convierte montos en divisas a Bolívares con tasa en vivo y genera el bloque listo para pagar en tu banco."
+            subtitle="Pega datos informales de WhatsApp, convierte montos en divisas a Bolívares con tasa en vivo y guarda perfiles con tus datos y los de tus comercios para pagar sin volver a escribirlos."
           />
         </div>
 
@@ -123,7 +123,7 @@ const PRESET_CONTACTS: ContactPreset[] = [
                     type="button"
                     (click)="cycleContact()"
                     class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-glass bg-surface px-3 py-1.5 text-xs font-semibold fg-secondary transition-all hover:bg-surface-hover hover:fg hover:scale-[1.02] active:scale-[0.98]"
-                    aria-label="Cargar contacto del directorio"
+                    aria-label="Cargar perfil de pago guardado"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
@@ -131,7 +131,7 @@ const PRESET_CONTACTS: ContactPreset[] = [
                       <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
                       <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                     </svg>
-                    Directorio ({{ currentContactName() }})
+                    Perfiles ({{ currentContactName() }})
                   </button>
 
                   @if (toastMessage()) {
@@ -328,9 +328,9 @@ const PRESET_CONTACTS: ContactPreset[] = [
                   </svg>
                 </div>
                 <div>
-                  <h3 class="font-display text-lg font-bold fg">Directorio de contactos sin conexión</h3>
+                  <h3 class="font-display text-lg font-bold fg">Perfiles de Pago Móvil guardados</h3>
                   <p class="mt-1 text-sm leading-relaxed fg-secondary">
-                    Guarda los datos de tus comercios, amigos y familiares frecuentes. Selecciónalos en un toque y úsalo incluso cuando no tengas cobertura de internet.
+                    Guarda tus datos y los de tus comercios, amigos y familiares frecuentes como perfiles locales. Elige un perfil, comparte el monto listo para pagar y úsalo incluso cuando no tengas cobertura.
                   </p>
                 </div>
               </div>
@@ -458,7 +458,7 @@ export class PagoMovilComponent implements OnInit {
     this.identity.set(contact.identity);
     this.amount.set(contact.amount);
     this.currency.set(contact.currency);
-    this.showToast(`Contacto cargado: ${contact.name}`);
+    this.showToast(`Perfil cargado: ${contact.name}`);
   }
 
   protected async copyBlock(): Promise<void> {

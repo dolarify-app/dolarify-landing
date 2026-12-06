@@ -231,6 +231,111 @@ summary:focus-visible {
 }
 
 /* ============================================================
+   GLOWING BORDER — pointer-following card highlight
+   Inspired by Aceternity's Glowing Effect.
+   ============================================================ */
+.glow-card {
+  position: relative;
+}
+
+.glow-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from calc((var(--glow-start, 0) - 28) * 1deg),
+    transparent 0deg,
+    #fbbf24 18deg,
+    #a78bfa 32deg,
+    #f59e0b 42deg,
+    transparent 56deg
+  );
+  opacity: var(--glow-active, 0);
+  transition: opacity 300ms ease;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-card::after {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   IPHONE MOCKUP — frame colors follow the site theme
+   ============================================================ */
+.iphone-frame-edge {
+  fill: #404040;
+}
+.iphone-frame-body {
+  fill: #262626;
+}
+.iphone-screen-bg {
+  fill: #404040;
+  background-color: #404040;
+}
+:root.light .iphone-frame-edge {
+  fill: #e5e5e5;
+}
+:root.light .iphone-frame-body {
+  fill: #ffffff;
+}
+:root.light .iphone-screen-bg {
+  fill: #e5e5e5;
+  background-color: #e5e5e5;
+}
+
+/* ============================================================
+   ANDROID MOCKUP — frame colors follow the site theme
+   ============================================================ */
+.android-frame-edge {
+  fill: #404040;
+}
+.android-frame-body {
+  fill: #262626;
+}
+:root.light .android-frame-edge {
+  fill: #e5e5e5;
+}
+:root.light .android-frame-body {
+  fill: #ffffff;
+}
+
+/* ============================================================
+   IPHONE DUO MOCKUP — frame colors follow the site theme
+   ============================================================ */
+.duo-frame-edge {
+  fill: #404040;
+}
+.duo-frame-body {
+  fill: #262626;
+}
+.duo-frame-hinge {
+  fill: #323236;
+}
+.duo-frame-screen {
+  fill: #121216;
+}
+:root.light .duo-frame-edge {
+  fill: #d4d4d8;
+}
+:root.light .duo-frame-body {
+  fill: #ffffff;
+}
+:root.light .duo-frame-hinge {
+  fill: #e4e4e7;
+}
+:root.light .duo-frame-screen {
+  fill: #f4f4f5;
+}
+
+/* ============================================================
    MESH GRADIENT — animated background
    ============================================================ */
 .mesh-bg {
