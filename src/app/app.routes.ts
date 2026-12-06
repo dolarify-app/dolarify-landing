@@ -8,9 +8,9 @@ export const routes: Routes = [
       import('./pages/home/home.component').then((m) => m.HomeComponent),
     data: {
       seo: {
-        title: 'Dolarify — Calculadora Dólar BCV, USDT y Pago Móvil',
+        title: 'Dolarify — Calculadora BCV, USDT, Pago Móvil y Widgets',
         description:
-          'Consulta el Dólar BCV, Euro y USDT en Venezuela. Calcula Bolívares al instante y arma tu Pago Móvil desde WhatsApp gratis, sin registro.',
+          'Consulta el Dólar BCV, Euro y USDT en Venezuela. Calcula Bolívares, guarda perfiles de Pago Móvil y mira tus tasas en widgets. También en iPhone Duo, sin registro.',
         path: '/',
       },
     },

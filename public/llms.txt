@@ -13,6 +13,9 @@
 ## Funcionalidades principales
 - **Calculadora multi-moneda:** Conversión instantánea entre Bolívares (VES), Dólar BCV (USD), Euro BCV (EUR) y Tether (USDT).
 - **Asistente de Pago Móvil:** Pegado inteligente de mensajes desordenados de WhatsApp o Telegram para extraer banco, código SUDEBAN, teléfono, cédula/RIF y monto en divisas, calculando el total en Bolívares y generando el bloque listo de 4 líneas.
+- **Perfiles de Pago Móvil:** Datos de pago guardados localmente (nombre, banco, teléfono y cédula) para reutilizar sin volver a escribirlos y compartir montos listos con tus comercios frecuentes.
+- **Widgets de tasas:** Widgets de iOS (pantalla de inicio y de bloqueo) y Android con BCV USD, BCV EUR, USDT, brecha BCV vs. USDT y conversor con presets. Se actualizan automáticamente, muestran la hora de la última actualización y conservan las tasas sin conexión.
+- **iPhone Duo:** primera aplicación del dólar en Venezuela compatible con iPhone Duo, con interfaz adaptada a la pantalla exterior, la pantalla interior y el modo horizontal.
 - **Presupuestos e historial:** Presupuestos multi-concepto en distintas monedas recalculados en vivo y comparación histórica de cotizaciones guardadas.
 - **Privacidad local y offline:** Sin registro, sin cuenta ni acceso a credenciales bancarias; almacenamiento local en el dispositivo y consulta offline de datos guardados.
 

@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, PLATFORM_ID, com
 import { isPlatformBrowser } from '@angular/common';
 import { StoreBadgesComponent } from '../../../../shared/components/store-badges/store-badges.component';
 import { MeshBackgroundComponent } from '../../../../shared/components/mesh-background/mesh-background.component';
+import { IphoneMockupComponent } from '../../../../shared/components/iphone-mockup/iphone-mockup.component';
 import { RevealOnScrollDirective } from '../../../../shared/directives/reveal-on-scroll.directive';
 import { liveRates } from '../../../../core/data/rates.data';
 import { RatesService } from '../../../../core/services/rates.service';
@@ -12,7 +13,7 @@ const PREVIEW_USD = 100;
 
 @Component({
   selector: 'app-hero',
-  imports: [StoreBadgesComponent, MeshBackgroundComponent, RevealOnScrollDirective],
+  imports: [StoreBadgesComponent, MeshBackgroundComponent, IphoneMockupComponent, RevealOnScrollDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-mesh-background>
@@ -64,17 +65,14 @@ const PREVIEW_USD = 100;
                 aria-hidden="true"
               ></div>
 
-              <img
-                src="screenshots/ios/calculadora.webp"
-                width="600"
-                height="1067"
-                alt="Captura de pantalla de la calculadora multi-moneda de Dolarify"
-                class="relative h-auto w-[240px] drop-shadow-2xl md:w-[300px] lg:w-[340px]"
-                style="filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-              />
+              <div class="w-[240px] md:w-[300px] lg:w-[340px]">
+                <app-iphone-mockup
+                  src="screenshots/ios/calculadora.webp"
+                  alt="Captura de pantalla de la calculadora multi-moneda de Dolarify"
+                  frameId="hero"
+                  [eager]="true"
+                />
+              </div>
 
               <div
                 class="glass absolute -top-4 -left-8 hidden rounded-2xl px-4 py-3 md:block"
